@@ -1,0 +1,75 @@
+<div class="form-card">
+  <h3>Employee Profile Update (Reactive Form)</h3>
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="empId">Employee ID:</label>
+      <input type="text" id="empId" formControlName="empId" placeholder="e.g., EMP123" class="form-control"
+             [class.is-invalid]="f['empId'].invalid && (f['empId'].dirty || f['empId'].touched)">
+      <div *ngIf="f['empId'].invalid && (f['empId'].dirty || f['empId'].touched)" class="invalid-feedback">
+        <div *ngIf="f['empId'].errors?.['required']">Employee ID is required.</div>
+        <div *ngIf="f['empId'].errors?.['invalidId']">ID must start with 'EMP'.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fullName">Full Name:</label>
+      <input type="text" id="fullName" formControlName="fullName" placeholder="Full Name" class="form-control"
+             [class.is-invalid]="f['fullName'].invalid && (f['fullName'].dirty || f['fullName'].touched)">
+      <div *ngIf="f['fullName'].invalid && (f['fullName'].dirty || f['fullName'].touched)" class="invalid-feedback">
+        <div *ngIf="f['fullName'].errors?.['required']">Full Name is required.</div>
+        <div *ngIf="f['fullName'].errors?.['minlength']">Full Name must be at least 3 characters.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" formControlName="email" placeholder="Email" class="form-control"
+             [class.is-invalid]="f['email'].invalid && (f['email'].dirty || f['email'].touched)">
+      <div *ngIf="f['email'].invalid && (f['email'].dirty || f['email'].touched)" class="invalid-feedback">
+        <div *ngIf="f['email'].errors?.['required']">Email is required.</div>
+        <div *ngIf="f['email'].errors?.['email']">Please enter a valid email.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number:</label>
+      <input type="text" id="phone" formControlName="phone" placeholder="10-digit number" class="form-control"
+             [class.is-invalid]="f['phone'].invalid && (f['phone'].dirty || f['phone'].touched)">
+      <div *ngIf="f['phone'].invalid && (f['phone'].dirty || f['phone'].touched)" class="invalid-feedback">
+        <div *ngIf="f['phone'].errors?.['required']">Phone Number is required.</div>
+        <div *ngIf="f['phone'].errors?.['pattern']">Please enter a 10-digit number.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="doj">Date of Joining:</label>
+      <input type="date" id="doj" formControlName="doj" class="form-control"
+             [class.is-invalid]="f['doj'].invalid && (f['doj'].dirty || f['doj'].touched)">
+      <div *ngIf="f['doj'].invalid && (f['doj'].dirty || f['doj'].touched)" class="invalid-feedback">
+        <div *ngIf="f['doj'].errors?.['required']">Date of Joining is required.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="salary">Salary:</label>
+      <input type="number" id="salary" formControlName="salary" placeholder="Salary" class="form-control"
+             [class.is-invalid]="f['salary'].invalid && (f['salary'].dirty || f['salary'].touched)">
+      <div *ngIf="f['salary'].invalid && (f['salary'].dirty || f['salary'].touched)" class="invalid-feedback">
+        <div *ngIf="f['salary'].errors?.['required']">Salary is required.</div>
+        <div *ngIf="f['salary'].errors?.['min']">Minimum salary is 10,000.</div>
+        <div *ngIf="f['salary'].errors?.['max']">Maximum salary is 200,000.</div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="profileForm.invalid" class="btn btn-submit">Update Profile</button>
+      <button type="button" (click)="onReset()" class="btn btn-reset">Reset</button>
+    </div>
+  </form>
+
+  <div *ngIf="submittedData" class="submitted-data">
+    <h4>Submitted Data:</h4>
+    <pre>{{ submittedData | json }}</pre>
+  </div>
+</div>
